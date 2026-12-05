@@ -181,7 +181,7 @@
         <section class="card"><h3 style="color:var(--away)">Stars</h3><p style="margin-top:6px">${stars(A)}</p></section>
         <section class="card"><h3 style="color:var(--home)">Stars</h3><p style="margin-top:6px">${stars(H)}</p></section>
       </div>
-      <section class="card proj" id="fbProj"><h3>Prediction</h3><p class="note"><span class="spin"></span> Simulating 200 games…</p></section>
+      <section class="card proj" id="fbProj"><h3>Prediction</h3><p class="note"><span class="hg hg-sm" aria-hidden="true"></span> Simulating 200 games…</p></section>
       <div class="grid cols2" style="margin-top:14px" id="fbLineups"></div>
       <div class="actions"><button class="btn primary" id="fbPlay">Kick off</button><button class="btn" id="fbBack">Change teams</button></div>`;
     $('#fbBack').onclick = () => { S.screen = 'setup'; render(); };
@@ -510,7 +510,7 @@
     window.scrollTo(0, 0);
   }
   window.ArenaFootball = {
-    async open() { stopAuto(); app.innerHTML = '<p class="note"><span class="spin"></span> Loading the stadium…</p>'; await load(); S.screen = 'setup'; render(); },
+    async open() { stopAuto(); app.innerHTML = '<p class="note"><span class="hg hg-sm" aria-hidden="true"></span> Loading the stadium…</p>'; await load(); S.screen = 'setup'; render(); },
     isActive() { return ['game', 'pregame', 'setup', 'dreamEdit'].includes(S.screen); },
     stop: stopAuto,
   };

@@ -167,7 +167,7 @@
   async function fillStarter(i) {
     const sd = S.setup.sides[i];
     const wrap = $('#spwrap' + i); if (!wrap) return;
-    wrap.innerHTML = '<span class="spin"></span>';
+    wrap.innerHTML = '<span class="hg hg-sm" aria-hidden="true"></span>';
     const ts = await teamSeason(sd.year, sd.tm);
     if (!ts || !$('#spwrap' + i)) return;
     const t = E.buildTeam(ts, S.idx.lg);
@@ -213,7 +213,7 @@
       modal.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { cur.hitters = +b.dataset.h; show(); });
       $('#dCancel').onclick = closeModal;
       $('#dGo').onclick = async () => {
-        $('#dGo').disabled = true; $('#dMsg').innerHTML = '<span class="spin"></span> Scouting every player…';
+        $('#dGo').disabled = true; $('#dMsg').innerHTML = '<span class="hg hg-sm" aria-hidden="true"></span> Scouting every player…';
         const decs = []; for (let d = Math.floor(cur.y0 / 10) * 10; d <= cur.y1; d += 10) decs.push(d);
         const files = await Promise.all(decs.map(loadDecade));
         let seasons = [];
@@ -309,7 +309,7 @@
     return out;
   }
   async function goPregame() {
-    const btn = $('#toPre'); btn.disabled = true; $('#setupMsg').innerHTML = '<span class="spin"></span> Scouting both teams…';
+    const btn = $('#toPre'); btn.disabled = true; $('#setupMsg').innerHTML = '<span class="hg hg-sm" aria-hidden="true"></span> Scouting both teams…';
     S.lineup = [null, null];
     try { S.teams = await buildSides(); } catch (e) { $('#setupMsg').textContent = e.message; btn.disabled = false; return; }
     S.screen = 'pregame'; render();
@@ -356,7 +356,7 @@
           <ul class="list">${key(ph.best, 'Best hitter')}${key(ph.power, 'Power')}${key(ph.speed && ph.speed.sbN > 5 ? ph.speed : null, 'Speed')}${key(ph.ace, 'Ace')}${key(ph.closer && ph.closer.sv > 0 ? ph.closer : null, 'Closer')}</ul>
           <ul class="list" style="margin-top:10px">${sw(ph)}</ul></section>
       </div>
-      <section class="card proj" id="proj"><h3>Prediction</h3><p class="note" style="margin-top:6px"><span class="spin"></span> Simulating 300 games…</p></section>
+      <section class="card proj" id="proj"><h3>Prediction</h3><p class="note" style="margin-top:6px"><span class="hg hg-sm" aria-hidden="true"></span> Simulating 300 games…</p></section>
       <div class="grid cols2" style="margin-top:14px" id="lineups"></div>
       <div class="actions"><button class="btn primary" id="playBall">Play ball</button><button class="btn" id="back">Change teams</button></div>`;
     $('#back').onclick = () => { S.screen = 'setup'; render(); };
